@@ -1,0 +1,56 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test -c Release
+
+      - name: Publish
+        run: |
+          $options = @('-c', 'Release', '-r', 'win-x64', '--self-contained', '-o', 'publish', '-p:ContinuousIntegrationBuild=true')
+          if ($env:GITHUB_REF -match '^refs/tags/v(.+)$') { $options += "-p:Version=$($Matches[1])" }
+          dotnet publish src/TCleaner.App @options
+
+      - name: Check that the window opens
+        run: ./tests/smoke.ps1 publish/TCleaner.exe
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TCleaner
+          path: publish/TCleaner.exe
+          if-no-files-found: error
+
+  # Релиз создаётся только для тега вида v0.1.0 и только если все проверки прошли.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: TCleaner
+
+      - name: Create release
+        run: gh release create "$GITHUB_REF_NAME" TCleaner.exe --repo "$GITHUB_REPOSITORY" --title "TCleaner ${GITHUB_REF_NAME#v}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

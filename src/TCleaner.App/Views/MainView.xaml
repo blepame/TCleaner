@@ -1,0 +1,62 @@
+<UserControl x:Class="TCleaner.App.Views.MainView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:TCleaner.Core;assembly=TCleaner.Core"
+             xmlns:vm="clr-namespace:TCleaner.App.ViewModels"
+             xmlns:views="clr-namespace:TCleaner.App.Views">
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type vm:OverviewViewModel}">
+            <ContentControl Content="{Binding Page}" Focusable="False" />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:JunkViewModel}">
+            <ContentControl Content="{Binding Page}" Focusable="False" />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:BusyViewModel}">
+            <views:BusyView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DuplicatesViewModel}">
+            <ContentControl Content="{Binding Page}" Focusable="False" />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DuplicateStartViewModel}">
+            <views:DuplicateStartView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DuplicateResultsViewModel}">
+            <views:DuplicateResultsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:JunkListViewModel}">
+            <views:JunkListView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:JunkDetailsViewModel}">
+            <views:JunkDetailsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ConfirmViewModel}">
+            <views:ConfirmView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DoneViewModel}">
+            <views:DoneView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StartViewModel}">
+            <views:StartView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ScanViewModel}">
+            <views:ScanView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ResultsViewModel}">
+            <views:ResultsView />
+        </DataTemplate>
+    </UserControl.Resources>
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="28,12,28,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" AutomationProperties.Name="{x:Static core:Strings.InterfaceLanguage}">
+                <RadioButton Content="RU" ToolTip="Русский" AutomationProperties.Name="Русский" IsChecked="{Binding IsRussian, Mode=TwoWay}" GroupName="Language" Margin="0,0,14,0" />
+                <RadioButton Content="EN" ToolTip="English" AutomationProperties.Name="English" IsChecked="{Binding IsEnglish, Mode=TwoWay}" GroupName="Language" Margin="0" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <RadioButton Content="{x:Static core:Strings.Overview}" IsChecked="{Binding IsOverview, Mode=TwoWay}" GroupName="Sections" />
+                <RadioButton Content="{x:Static core:Strings.Junk}" IsChecked="{Binding IsJunk, Mode=TwoWay}" GroupName="Sections" />
+                <RadioButton Content="{x:Static core:Strings.Duplicates}" IsChecked="{Binding IsDuplicates, Mode=TwoWay}" GroupName="Sections" />
+            </StackPanel>
+        </DockPanel>
+        <ContentControl Content="{Binding Section}" Focusable="False" />
+    </DockPanel>
+</UserControl>

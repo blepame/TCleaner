@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TCleaner.App/TCleaner.App.csproj" />
+    <Project Path="src/TCleaner.Core/TCleaner.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TCleaner.Tests/TCleaner.Tests.csproj" />
+  </Folder>
+</Solution>
